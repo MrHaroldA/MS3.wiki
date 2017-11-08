@@ -15,31 +15,32 @@ Use `write()` to set a parameter value on the MS-3. This adds a query to the sen
 
 You may add queries at any location in your sketch.
 
-Always check if the USB layer and thus the MS-3 is ready for communication using the `isReady()` method before calling the `update()` method to receive data from the MS-3. If there's no data waiting to be picked up, `update()` also sends out any queued queries.
+The `update()` method checks the MS-3 and USB status, and handles all communication. If there's no data to be picked up, `update()` also sends out any queued queries.
 
 ```
 void loop() {
-    uint8_t status;
 
-    // Check if the MS-3 is listening.
-    if ((status = MS3.isReady()) != MS3_NOT_READY) {
+    // The MS-3 library stores the parameter and data in these variables.
+    uint32_t parameter = 0;
+    uint8_t data[1] = {};
 
-        // Act on the MS-3 getting online.
-        if (status == MS3_JUST_READY) {
+    // Check the state of the MS-3.
+    switch (MS3.update(parameter, data)) {
+
+        // Set the MS-3 to editor mode.
+        case MS3_JUST_READY:
             MS3.begin();
-        }
+            break;
 
-        // Check for incoming data and optionally send queued items.
-        uint32_t parameter;
-        uint8_t data[1];
-        if (MS3.update(parameter, data)) {
+        // Parse the incoming data.
+        case MS3_DATA_RECEIVED:
             parseData(parameter, data);
-        }
+            break;
     }
 }
 ```
 
-The `parameter` and `data` variables are filled by the `update()` method and can then be easily be parsed in a `parseData()` function.
+The `parameter` and `data` variables are filled by the `update()` method when data is received and can then be easily be parsed in a custom `parseData()` function.
 
 ```
 void parseData(uint32_t parameter, uint8_t *data) {
