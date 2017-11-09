@@ -13,16 +13,25 @@ So, all communication is asynchronous to prevent blocking the Arduino and/or rec
 ### MS-3 library API
 
 The MS-3 library only has a few public methods:
-```
-read() // Request the MS-3 to send us the value of a parameter.
-write() // Set the value of a parameter.
-update() // Check for link state, incoming data, and send out queued queries.
-```
+* `read()` // Request the MS-3 to send us the value of a parameter.
+* `write()` // Set the value of a parameter.
+* `update()` // Check for link state, incoming data, and send out queued queries.
+* `begin()` // Set the MS-3 into 'editor mode' to prevent 'BULK DATA RECEIVING' messages and set the MS-3 to send out changes made on the MS-3 itself.
 
-### Sending and querying data to and from the MS-3
-All read and write queries are added to the send queue, which is sent to the MS-3 by calling `update()` in your main loop. You may add these queries at any location in your sketch.
+All read and write queries are added to a queue, which is sent to the MS-3 by calling `update()` in your main loop. You may add queries at any location in your sketch but be careful not to exceed the configured queue length or queries will be lost.
 
+### Update states
 The `update()` method checks the MS-3 and USB status, and handles all communication. If there's no data to be picked up, `update()` also sends out any queued queries.
+
+Calling the `update()` method will return one of these states:
+* `MS3_NOT_READY` // USB link is down.
+* `MS3_JUST_READY` // USB link just became ready; use this to call `begin()`.
+* `MS3_READY` // USB link is up!
+* `MS3_DATA_SENT` // A queued item was sent.
+* `MS3_DATA_RECEIVED` // Data was received.
+* `MS3_NOTHING_HAPPENED` // There are still items in the queue, but we have to wait until the time-out expires before sending it out.
+* `MS3_ALMOST_IDLE` // The queue is empty, but the send time-out hasn't expired yet.
+* `MS3_IDLE` // The queue is empty, and the time-out has expired. We're done!
 
 ```
 void loop() {
