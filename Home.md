@@ -1,6 +1,6 @@
 Welcome to the MS-3 Arduino library wiki!
 
-## General information
+## Why use this library?
 The Boss MS-3 is a really great product, but it lacks Midi IN functionality so we can't control it externally. Boss does provide Editor/Librarian software, which completely controls the MS-3 through "Midi SysEx over USB". 
 
 This is where the MS3 Library kicks in!
@@ -10,10 +10,17 @@ The downside of using SysEx for communication is that everything is done asynchr
 
 So, all communication is asynchronous to prevent blocking the Arduino and/or receiving wrong values.
 
-### Sending and querying data to and from the MS-3
-Use `write()` to set a parameter value on the MS-3. This adds a query to the send queue, which is sent to the MS-3 by calling `update()` in your main loop. Use `read()` to request the MS-3 to send us the value of a parameter.
+### MS-3 library API
 
-You may add queries at any location in your sketch.
+The MS-3 library only has a few public methods:
+```
+read() // Request the MS-3 to send us the value of a parameter.
+write() // Set the value of a parameter.
+update() // Check for link state, incoming data, and send out queued queries.
+```
+
+### Sending and querying data to and from the MS-3
+All read and write queries are added to the send queue, which is sent to the MS-3 by calling `update()` in your main loop. You may add these queries at any location in your sketch.
 
 The `update()` method checks the MS-3 and USB status, and handles all communication. If there's no data to be picked up, `update()` also sends out any queued queries.
 
@@ -57,4 +64,4 @@ void parseData(uint32_t parameter, uint8_t *data) {
 }
 ```
 
-See the provided example sketches for more options.
+See the [provided example sketches](https://github.com/MrHaroldA/MS3/tree/master/examples) for more options.
