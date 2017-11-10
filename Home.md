@@ -25,8 +25,7 @@ The `update()` method checks the MS-3 and USB status, and handles all communicat
 
 Calling the `update()` method will return one of these states:
 * `MS3_NOT_READY` // USB link is down.
-* `MS3_JUST_READY` // USB link just became ready; use this to call `begin()`.
-* `MS3_READY` // USB link is up!
+* `MS3_READY` // USB link just became ready; use this to call `begin()`.
 * `MS3_DATA_SENT` // A queued item was sent.
 * `MS3_DATA_RECEIVED` // Data was received.
 * `MS3_NOTHING_HAPPENED` // There are still items in the queue, but we have to wait until the time-out expires before sending it out.
@@ -44,7 +43,7 @@ void loop() {
     switch (MS3.update(parameter, data)) {
 
         // Set the MS-3 to editor mode.
-        case MS3_JUST_READY:
+        case MS3_READY:
             MS3.begin();
             break;
 
