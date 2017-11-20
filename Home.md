@@ -13,10 +13,11 @@ So, all communication is asynchronous to prevent blocking the Arduino and/or rec
 ### MS-3 library API
 
 The MS-3 library only has a few public methods:
+* `begin()` // Init the USB layer. Call this from your `setup()` routine.
 * `read()` // Request the MS-3 to send us the value of a parameter.
 * `write()` // Set the value of a parameter.
 * `update()` // Check for link state, incoming data, and send out queued queries.
-* `begin()` // Set the MS-3 into 'editor mode' to prevent 'BULK DATA RECEIVING' messages and set the MS-3 to send out changes made on the MS-3 itself.
+* `setEditorMode()` // Set the MS-3 into 'editor mode' to prevent 'BULK DATA RECEIVING' messages and set the MS-3 to send out changes made on the MS-3 itself.
 
 All read and write queries are added to a queue, which is sent to the MS-3 by calling `update()` in your main loop. You may add queries at any location in your sketch but be careful not to exceed the configured queue length or queries will be lost.
 
@@ -25,7 +26,7 @@ The `update()` method checks the MS-3 and USB status, and handles all communicat
 
 Calling the `update()` method will return one of these states:
 * `MS3_NOT_READY` // USB link is down.
-* `MS3_READY` // USB link just became ready; use this to call `begin()`.
+* `MS3_READY` // USB link just became ready; use this to call `setEditorMode()`.
 * `MS3_DATA_SENT` // A queued item was sent.
 * `MS3_DATA_RECEIVED` // Data was received.
 * `MS3_NOTHING_HAPPENED` // There are still items in the queue, but we have to wait until the time-out expires before sending it out.
@@ -44,7 +45,7 @@ void loop() {
 
         // Set the MS-3 to editor mode.
         case MS3_READY:
-            MS3.begin();
+            MS3.setEditorMode();
             break;
 
         // Parse the incoming data.
