@@ -1,5 +1,5 @@
 ## SysEx over USB
-The Bos MS-3 talks "SysEx over USB" from the Editor/Librarian to the MS-3. This can easily be sniffed by using a tool like [MIDIOX](http://www.midiox.com/).
+The Boss MS-3 talks "SysEx over USB" from the Editor/Librarian to the MS-3. This can easily be sniffed by using a tool like [MIDIOX](http://www.midiox.com/).
 
 ## Boss/Roland SysEx messages
 All SysEx messages have the same form, as is explained perfectly over at the [Katana Midi Bridge](https://github.com/snhirsch/katana-midi-bridge/blob/master/doc/katana_sysex.txt) project perfectly.
