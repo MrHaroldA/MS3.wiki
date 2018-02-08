@@ -37,8 +37,8 @@ Calling the `update()` method will return one of these states:
 void loop() {
 
     // The MS-3 library stores the parameter and data in these variables.
-    uint32_t parameter = 0;
-    uint8_t data[1] = {};
+    unsigned long parameter = 0;
+    byte data = 0;
 
     // Check the state of the MS-3.
     switch (MS3.update(parameter, data)) {
@@ -59,11 +59,11 @@ void loop() {
 The `parameter` and `data` variables are filled by the `update()` method when data is received and can then be easily be parsed in a custom `parseData()` function.
 
 ```
-void parseData(uint32_t parameter, uint8_t *data) {
+void parseData(unsigned long parameter, byte data) {
     switch (parameter) {
         case P_PATCH:
             Serial.print(F("Program Change received: "));
-            Serial.println(data[0]);
+            Serial.println(data);
             break;
 
         default:
